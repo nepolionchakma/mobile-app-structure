@@ -15,7 +15,7 @@ import {
   View,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import {arlURL, erpiBOSURL} from '../../App';
+import {ProcgURL} from '../../App';
 import Column from '../common/components/Column';
 import ContainerNew from '../common/components/Container';
 import CustomButtonNew from '../common/components/CustomButton';
@@ -87,21 +87,22 @@ const Login = observer<RootStackScreenProps<'Login'>>(({navigation}) => {
 
   const onSubmit = async (data: PayloadType) => {
     const payload = {
-      userName: data?.email?.trim(),
+      email: data?.email?.trim(),
       password: data?.password?.trim(),
     };
     const api_params = {
       url: api.AuthAppsLogin,
       data: payload,
       method: 'post',
-      baseURL: erpiBOSURL,
+      baseURL: ProcgURL,
       isConsole: true,
       isConsoleParams: true,
     };
     const res = await httpRequest(api_params, setIsLoading);
-    if (res?.token) {
-      axios.defaults.baseURL = `${erpiBOSURL}`;
-      axios.defaults.headers.common['Authorization'] = `Bearer ${res?.token}`;
+    if (res?.access_token) {
+      axios.defaults.baseURL = `${ProcgURL}`;
+      axios.defaults.headers.common['Authorization'] =
+        `Bearer ${res?.access_token}`;
       userInfoSave(res);
       navigation.replace('HomeScreen');
       toaster.show({message: 'Login Successfully', type: 'success'});
@@ -122,7 +123,7 @@ const Login = observer<RootStackScreenProps<'Login'>>(({navigation}) => {
       <View style={styles.main}>
         <View>
           <Image source={Images.AppLogoWithNameSmall} style={styles.logo} />
-          <Text style={styles.appName}>PRO-CG</Text>
+          {/* <Text style={styles.appName}>PRO-CG</Text> */}
         </View>
         <Column
           colStyle={{
@@ -136,7 +137,7 @@ const Login = observer<RootStackScreenProps<'Login'>>(({navigation}) => {
               setValue={setValue}
               control={control}
               name="email"
-              label="Enter ID"
+              label="Email"
               rules={{required: true}}
             />
           </Column>
@@ -167,38 +168,50 @@ const Login = observer<RootStackScreenProps<'Login'>>(({navigation}) => {
 
         <CustomButtonNew
           disabled={isLoading}
-          btnText="LOG IN"
+          btnText="Login"
           isLoading={isLoading}
           onBtnPress={handleSubmit(onSubmit)}
           btnstyle={styles.btn}
           btnTextStyle={styles.btnTxt}
         />
 
-        {/* <Column
-          colWidth={'100%'}
+        <Column
           colStyle={{
-            paddingHorizontal: 16,
+            paddingTop: 10,
+            marginHorizontal: 16,
+          }}
+          align="flex-end">
+          <TouchableOpacity onPress={() => console.log('Forgot Password')}>
+            <Text style={styles.forgotPassword}>Forgot Password?</Text>
+          </TouchableOpacity>
+        </Column>
+
+        <Column
+          colWidth={Platform.OS === 'ios' ? '91.5%' : '93%'}
+          colStyle={{
             paddingTop: 20,
-            justifyContent: 'center',
+            marginHorizontal: 16,
           }}>
-          <Row justify="center" align="center">
-            <CustomTextNew
-              txtAlign={'center'}
-              subTxt
-              text={'Are you new here? Then, please'}
-              padTop={1}
-            />
-            <Column
-              isPressOn={false}
-              onCardPress={() => navigation.navigate('RegisterScreen')}>
-              <CustomTextNew
-                txtAlign={'center'}
-                text={' Register'}
-                txtStyle={styles.reg}
-              />
-            </Column>
-          </Row>
-        </Column> */}
+          <Column colWidth={'100%'}>
+            <TouchableOpacity onPress={() => console.log('Login with SSO')}>
+              <View style={styles.buttonContainer}>
+                <Text style={styles.buttonText}>Login with SSO</Text>
+              </View>
+            </TouchableOpacity>
+          </Column>
+          <Column
+            colWidth={'100%'}
+            colStyle={{
+              paddingTop: 20,
+            }}>
+            <TouchableOpacity
+              onPress={() => console.log('Login using QR Code')}>
+              <View style={styles.buttonContainer}>
+                <Text style={styles.buttonText}>Login using QR Code</Text>
+              </View>
+            </TouchableOpacity>
+          </Column>
+        </Column>
       </View>
     </ContainerNew>
   );
@@ -304,5 +317,10 @@ const styles = StyleSheet.create({
   },
   appContainer: {
     padding: 16,
+  },
+  forgotPassword: {
+    textAlign: 'right',
+    marginTop: 8,
+    color: '#F7941D',
   },
 });
