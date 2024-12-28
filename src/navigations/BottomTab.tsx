@@ -5,6 +5,9 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import {COLORS} from '../common/constant/Themes';
 import HomeMainIndex from '../modules/home/HomeMainIndex';
+import ActionItemMainIndex from '../modules/action-item/ActionItemMainIndex';
+import NotificationMainIndex from '../modules/notification/NotificationMainIndex';
+import MenuMainIndex from '../modules/menu/MenuMainIndex';
 import {useRootStore} from '../stores/rootStore';
 
 const {Navigator, Screen} = createMaterialBottomTabNavigator<any>();
@@ -29,7 +32,7 @@ const BottomTab = () => {
           tabBarLabel: 'Home',
           tabBarIcon: ({color, focused}) => (
             <Icon
-              name={focused ? 'briefcase' : 'briefcase-outline'}
+              name={focused ? 'home' : 'home-outline'}
               color={color}
               size={26}
             />
@@ -37,13 +40,13 @@ const BottomTab = () => {
         }}
       />
       <Screen
-        name="Sales"
-        component={HomeMainIndex}
+        name="ActionItem"
+        component={ActionItemMainIndex}
         options={{
-          tabBarLabel: 'Sales',
+          tabBarLabel: 'Action Items',
           tabBarIcon: ({color, focused}) => (
             <Icon
-              name={focused ? 'cart' : 'cart-outline'}
+              name={focused ? 'view-list' : 'view-list-outline'}
               color={color}
               size={26}
             />
@@ -52,13 +55,13 @@ const BottomTab = () => {
       />
 
       <Screen
-        name="Account"
-        component={HomeMainIndex}
+        name="Notification"
+        component={NotificationMainIndex}
         options={{
-          tabBarLabel: 'Account',
+          tabBarLabel: 'Notifications',
           tabBarIcon: ({color, focused}) => (
             <Icon
-              name={focused ? 'wallet' : 'wallet-outline'}
+              name={focused ? 'email' : 'email-outline'}
               color={color}
               size={26}
             />
@@ -66,13 +69,13 @@ const BottomTab = () => {
         }}
       />
       <Screen
-        name="Configuration"
-        component={HomeMainIndex}
+        name="Menu"
+        component={MenuMainIndex}
         options={{
-          tabBarLabel: 'Configuration',
+          tabBarLabel: 'Menu',
           tabBarIcon: ({color, focused}) => (
             <Icon
-              name={focused ? 'account-cog' : 'account-cog-outline'}
+              name={focused ? 'menu-open' : 'menu'}
               color={color}
               size={26}
             />
