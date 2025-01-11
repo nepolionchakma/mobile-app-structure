@@ -8,9 +8,6 @@ import LoginScreen from '../auth/LoginScreen';
 import {RootStackScreensParms} from '../types/navigationTs/RootStackScreenParams';
 import BottomTab from './BottomTab';
 import ProfileScreen from '../modules/profile/ProfileScreen';
-import ChooseConnection from '../modules/connection/ChooseConnection';
-import AddConnection from '../modules/connection/AddConnection';
-import ScanQrConnection from '../modules/connection/ScanQrConnection';
 
 declare global {
   namespace ReactNavigation {
@@ -34,9 +31,6 @@ const RootStack = () => {
       <Screen name="Login" component={LoginScreen} />
       <Screen name="HomeScreen" component={BottomTab} />
       <Screen name="ProfileScreen" component={ProfileScreen} />
-      <Screen name="ChooseConnection" component={ChooseConnection} />
-      <Screen name="AddConnection" component={AddConnection} />
-      <Screen name="ScanQrConnection" component={ScanQrConnection} />
     </Navigator>
   );
 };

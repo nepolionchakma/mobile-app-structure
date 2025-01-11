@@ -12,8 +12,6 @@ const RootStore = types
     ),
     hydrated: false,
     userInfo: types.maybe(UserInfoStore),
-    urls: types.array(types.string),
-    selectedUrl: types.maybeNull(types.string),
   })
   .actions(self => ({
     setUserColorScheme(colorScheme: typeof self.userColorScheme | 'auto') {
@@ -23,17 +21,8 @@ const RootStore = types
         self.userColorScheme = colorScheme;
       }
     },
-
     hydrate: flow(function* hydrate() {
       try {
-        const savedUrls = secureStorage.getItem('app_url');
-        const selectedUrl = secureStorage.getItem('selectedUrl');
-        if (savedUrls) {
-          self.urls = savedUrls;
-        }
-        if (selectedUrl) {
-          self.selectedUrl = selectedUrl;
-        }
         self.hydrated = true;
       } catch (error) {
         console.error(error);
@@ -42,29 +31,6 @@ const RootStore = types
     }),
     userInfoSave(userInfo: UserInfoStoreType) {
       self.userInfo = userInfo;
-    },
-    addUrl(url: string) {
-      if (!self.urls.includes(url)) {
-        self.urls.push(url);
-        secureStorage.setItem('app_url', self.urls.slice()); // Save to MMKV
-      }
-    },
-    removeUrl(index: number) {
-      self.urls.splice(index, 1);
-      secureStorage.setItem('app_url', self.urls.slice()); // Save to MMKV
-    },
-    clearUrls() {
-      self.urls.clear();
-      secureStorage.removeItem('app_url'); // Clear from MMKV
-      self.selectedUrl = null;
-    },
-
-    setSelectedUrl(url: string | null) {
-      if (url === null && self.urls.length === 1) {
-        return; // Prevent unchecking the last selected URL
-      }
-      self.selectedUrl = url;
-      secureStorage.setItem('selectedUrl', url); // Save selected URL
     },
 
     logout() {
@@ -77,10 +43,6 @@ const RootStore = types
         return self.userColorScheme;
       }
       return 'auto';
-    },
-
-    isSelected(url: string) {
-      return self.selectedUrl === url;
     },
   }));
 
