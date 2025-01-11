@@ -3,7 +3,4 @@ export type RootStackScreensParms = {
   Login: undefined;
   HomeScreen: undefined;
   ProfileScreen: undefined;
-  ChooseConnection: undefined;
-  AddConnection: undefined;
-  ScanQrConnection: undefined;
 };

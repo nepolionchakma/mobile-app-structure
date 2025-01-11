@@ -10,7 +10,7 @@
     "test": "jest"
   },
   "dependencies": {
-    "@react-native-async-storage/async-storage": "^2.1.0",
+    "@react-native-async-storage/async-storage": "^1.22.0",
     "@react-native-community/datetimepicker": "^8.1.1",
     "@react-native-community/netinfo": "^11.3.0",
     "@react-native-firebase/app": "^18.8.0",
@@ -33,13 +33,11 @@
     "react-hook-form": "^7.47.0",
     "react-native": "^0.73.6",
     "react-native-bootsplash": "^5.5.3",
-    "react-native-camera": "^4.2.1",
     "react-native-document-picker": "^9.1.1",
     "react-native-fast-image": "^8.6.3",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
     "react-native-mmkv": "^2.11.0",
     "react-native-paper": "^5.12.3",
-    "react-native-qrcode-scanner": "^1.5.5",
     "react-native-safe-area-context": "^4.9.0",
     "react-native-screens": "^3.29.0",
     "react-native-vector-icons": "^10.1.0",
