@@ -15,6 +15,7 @@ import {
   View,
 } from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import OcIcon from 'react-native-vector-icons/Octicons';
 import {ProcgURL} from '../../App';
 import Column from '../common/components/Column';
 import ContainerNew from '../common/components/Container';
@@ -120,6 +121,12 @@ const Login = observer<RootStackScreenProps<'Login'>>(({navigation}) => {
   };
   return (
     <ContainerNew edges={['top', 'left', 'right']} style={styles.container}>
+      <View style={styles.settings}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('ChooseConnection')}>
+          <OcIcon name="gear" size={24} color="#164157" />
+        </TouchableOpacity>
+      </View>
       <View style={styles.main}>
         <View>
           <Image source={Images.AppLogoWithNameSmall} style={styles.logo} />
@@ -322,5 +329,10 @@ const styles = StyleSheet.create({
     textAlign: 'right',
     marginTop: 8,
     color: '#F7941D',
+  },
+  settings: {
+    paddingTop: 30,
+    marginRight: 30,
+    alignSelf: 'flex-end',
   },
 });
